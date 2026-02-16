@@ -31,7 +31,7 @@ public final class KotakHtmlBuilder {
         .replace("{{IFSC}}", stmt.details.ifsc)
         .replace("{{BRANCH}}", stmt.details.branch)
         .replace("{{BRANCH_PHONE_NO}}", stmt.details.branchPhoneNo)
-        .replace("{{BRANCH_ADDRESS}}", stmt.details.branchAddress.replaceAll("\n", "<br/>"))
+        .replace("{{BRANCH_ADDRESS}}", esc(stmt.details.branchAddress).replaceAll("\n", "<br/>"))
         .replace("{{MICR}}", stmt.details.micr)
         .replace("{{CUSTOMER_REL_NO}}", stmt.details.customerRelNo)
         .replace("{{CUSTOMER_ADDRESS}}",
@@ -49,6 +49,16 @@ public final class KotakHtmlBuilder {
         .replace("{{CREDIT_COUNT}}", String.valueOf(s.creditCount))
         .replace("{{TRANSACTIONS_TABLE}}",
             buildTransactionRows(stmt.transactions));
+  }
+  
+  private static String esc(String s) {
+      if (s == null) return "";
+      return s
+          .replace("&", "&amp;")
+          .replace("<", "&lt;")
+          .replace(">", "&gt;")
+          .replace("\"", "&quot;")
+          .replace("'", "&apos;");
   }
 
   private static String loadTemplate(String path) {
